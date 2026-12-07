@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Declaração de Saúde | Painel comercial</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="painel.css">
+  <script src="assets/qrcode.js" defer></script>
+  <script src="painel.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand">
+        <img src="assets/vida-e-saude.png" alt="Vida e Saúde">
+        <span>Declaração de Saúde</span>
+      </div>
+      <div class="top-actions">
+        
+        <button class="plain" id="logout" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="login">
+    <section class="login-card">
+      <h1>Painel comercial</h1>
+      <p>Crie e personalize os links da Declaração de Saúde por empresa.</p>
+      <form id="login-form">
+        <label>E-mail corporativo
+          <input type="email" name="email" required placeholder="nome@tenhavidaesaude.com.br" autocomplete="off">
+        </label>
+        <label>Código de acesso
+          <input type="password" name="codigo" required autocomplete="current-password">
+        </label>
+        <button class="primary" type="submit">Entrar</button>
+        
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+  <main class="shell workspace" id="panel" hidden>
+    <section id="directory" hidden>
+      <div class="page-head">
+        <div><h1>Links por empresa</h1><p>Personalize a declaração e gere os materiais de compartilhamento.</p></div>
+        <button class="primary" id="new-company"><span aria-hidden="true">+</span> Nova empresa</button>
+      </div>
+      <section class="directory">
+        <div class="list-tools">
+          <div class="filters" id="filters" aria-label="Status dos links"></div>
+          <input type="search" id="search" placeholder="Buscar empresa ou CNPJ" aria-label="Buscar empresa ou CNPJ">
+        </div>
+        <div class="company-list" id="company-list"></div>
+      </section>
+      
+    </section>
+    <section id="editor" hidden>
+      <button class="plain back" id="back-list">← Voltar para empresas</button>
+      <div class="page-head editor-head">
+        <div><h1 id="editor-title"></h1><p>Confira ao lado o que o beneficiário verá.</p></div>
+        <button class="secondary" id="share-existing" hidden>Compartilhar</button>
+        <a class="button secondary mobile-preview-link" href="#preview">Ir para a prévia</a>
+      </div>
+      <div class="workbench">
+        <form id="company-form" class="editor-form">
+          <fieldset>
+            <legend>Identificação</legend>
+            <label>Nome da empresa<input name="name" maxlength="100" required placeholder="Ex. Empresa Modelo"></label>
+            <label>CNPJ<input name="cnpj" inputmode="numeric" maxlength="18" required placeholder="00.000.000/0000-00"></label>
+            <div class="logo-field">
+              <div id="logo-thumb" class="logo-thumb" hidden></div>
+              <label>Logo oficial da empresa
+                <input type="file" id="logo-input" accept="image/png,image/jpeg,image/webp">
+                <small>PNG, JPG ou WebP de até 500 KB.</small>
+              </label>
+              <button type="button" id="remove-logo" class="plain" hidden>Remover</button>
+            </div>
+            <p id="logo-error" class="error" role="alert"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Boas-vindas</legend>
+            <label>Quem enviou o formulário<input name="sender" maxlength="100" placeholder="Ex. RH da Empresa Modelo"></label>
+            <label>Mensagem de boas-vindas<textarea name="welcome" rows="3" maxlength="400" placeholder="Escreva uma orientação para o beneficiário"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend>Dependentes e documentos</legend>
+            <label>Máximo de dependentes<select name="dependents"></select></label>
+            <div class="checks" id="documents"></div>
+            <small>RG ou CNH do titular e comprovante de vínculo são pedidos quando há dependentes.</small>
+          </fieldset>
+          <fieldset>
+            <legend>Envio da via e prazo</legend>
+            <label>E-mails adicionais para receber a via
+              <textarea name="emails" rows="2" placeholder="nome@empresa.example"></textarea>
+              <small>Separe os endereços por vírgula ou quebra de linha.</small>
+            </label>
+            <label>Válido até<input name="expiry" type="date"><small>Opcional. Vale até o fim do dia em Manaus.</small></label>
+          </fieldset>
+          <div id="link-controls" class="link-controls" hidden></div>
+          <p id="form-error" class="error" role="alert"></p>
+          <div class="form-actions">
+            <button type="button" class="secondary" id="cancel-edit">Cancelar</button>
+            <button type="submit" class="primary" id="save-company"></button>
+          </div>
+        </form>
+        <aside class="preview" id="preview" aria-labelledby="preview-title">
+          <div class="preview-head">
+            <h2 id="preview-title">Prévia do formulário</h2>
+            <button class="plain" id="restart-preview">Reiniciar prévia</button>
+          </div>
+          <p class="preview-note">Use dados fictícios. Para testar a busca de endereço, use o CEP 69000-000.</p>
+          <p class="preview-note preview-pending" id="preview-pending" role="status" hidden>Reinicie a prévia para aplicar as mudanças ao formulário.</p>
+          <iframe id="preview-frame" title="Declaração de Saúde com a configuração desta empresa"
+            sandbox="allow-scripts allow-downloads"></iframe>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <main id="beneficiary-view" hidden>
+    <iframe id="beneficiary-frame" title="Declaração de Saúde da empresa, em demonstração"
+      sandbox="allow-scripts allow-downloads"></iframe>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog-head"><h2 id="share-title">Compartilhar link</h2><button class="plain" data-close aria-label="Fechar">✕</button></div>
+    <p id="share-note"></p>
+    <div class="share-grid">
+      <div id="qr-image" class="qr-image"></div>
+      <div class="share-fields">
+        <label>Link de demonstração<input id="share-url" readonly></label>
+        <button class="secondary" id="copy-url">Copiar link</button>
+        <a class="secondary button" id="open-beneficiary" target="_blank" rel="noopener">Abrir como beneficiário</a>
+        <a class="secondary button" id="download-qr" download="qr-demonstracao.png">Baixar QR Code</a>
+      </div>
+    </div>
+    <label>Mensagem para WhatsApp<textarea id="share-message" readonly rows="5"></textarea></label>
+    <div class="dialog-actions"><button class="primary" id="copy-message">Copiar mensagem</button></div>
+    <p id="share-feedback" class="feedback" role="status"></p>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title"></h2></div>
+    <p id="confirm-text"></p>
+    <form method="dialog" class="dialog-actions">
+      <button class="secondary" value="cancel">Cancelar</button>
+      <button class="primary" value="accept" id="confirm-action"></button>
+    </form>
+  </dialog>
+  <div id="announcement" class="toast" role="status" hidden></div>
+</body>
+</html>
