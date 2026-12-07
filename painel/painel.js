@@ -60,6 +60,10 @@ const mockApi = {
     const { empresa } = await chamar("status", { slug: id, status });
     cache = cache.map(e => e.slug === empresa.slug ? empresa : e);
     return empresa;
+  },
+  async remove(id) {
+    await chamar("remover", { slug: id });
+    cache = cache.filter(e => e.slug !== id);
   }
 };
 
@@ -384,6 +388,19 @@ function renderControls() {
       if (confirmed) changeStatus("closed");
     }));
   }
+  actions.push(makeButton("Remover da lista", "plain", async () => {
+    const confirmed = await confirmAction("Remover da lista?",
+      "A empresa sai da lista do painel e o link fica encerrado. As declarações já enviadas continuam guardadas.", "Remover");
+    if (!confirmed) return;
+    try {
+      await mockApi.remove(current.id);
+      current = null;
+      showDirectory(true);
+      announce("Empresa removida da lista.");
+    } catch {
+      announce("Não foi possível remover. Tente de novo.");
+    }
+  }));
   controls.replaceChildren(...actions);
 }
 
