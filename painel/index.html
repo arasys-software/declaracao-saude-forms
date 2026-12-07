@@ -78,13 +78,13 @@
             <p id="logo-error" class="error" role="alert"></p>
           </fieldset>
           <fieldset>
-            <legend>Boas-vindas</legend>
-            <label>Quem enviou o formulário<input name="sender" maxlength="100" placeholder="Ex. RH da Empresa Modelo"></label>
-            <label>Mensagem de boas-vindas<textarea name="welcome" rows="3" maxlength="400" placeholder="Escreva uma orientação para o beneficiário"></textarea></label>
+            <legend>Boas-vindas (opcional)</legend>
+            <label hidden>Quem enviou o formulário<input name="sender" maxlength="100" placeholder="Ex. RH da Empresa Modelo"></label>
+            <label>Mensagem de boas-vindas<textarea name="welcome" rows="3" maxlength="400" placeholder="Se ficar em branco, o formulário usa a mensagem padrão."></textarea></label>
           </fieldset>
           <fieldset>
-            <legend>Dependentes e documentos</legend>
-            <label>Máximo de dependentes<select name="dependents"></select></label>
+            <legend>Documentos</legend>
+            <label hidden>Máximo de dependentes<select name="dependents"></select></label>
             <div class="checks" id="documents"></div>
             <small>RG ou CNH do titular e comprovante de vínculo são pedidos quando há dependentes.</small>
           </fieldset>
