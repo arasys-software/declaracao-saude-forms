@@ -629,3 +629,22 @@ form.addEventListener("submit", async event => {
 });
 
 
+
+$("esqueci").addEventListener("click", async () => {
+  const email = login.elements.email.value.trim();
+  if (!/^[^\s@]+@tenhavidaesaude\.com\.br$/i.test(email)) {
+    $("login-error").textContent = "Digite o seu e-mail @tenhavidaesaude.com.br e clique de novo em Esqueci o código.";
+    login.elements.email.focus();
+    return;
+  }
+  $("esqueci").disabled = true;
+  try {
+    sessao.email = email.toLowerCase();
+    await chamar("esqueci");
+    $("login-error").textContent = "Enviamos o código para " + email + ". Confira a caixa de entrada e o spam.";
+  } catch (e) {
+    $("login-error").textContent = e.message;
+  } finally {
+    $("esqueci").disabled = false;
+  }
+});
